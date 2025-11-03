@@ -35,7 +35,7 @@
         }
         
         .hover-scale:hover {
-            transform: translateY(-2px);
+            /* transform removed to prevent layout shift */
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
         }
         
@@ -92,60 +92,31 @@
         }
 
         .nav-logo:hover {
-            transform: scale(1.05) rotate(2deg);
+            /* transform removed to prevent navigation shift */
             filter: drop-shadow(0 10px 20px rgba(139, 92, 246, 0.3));
         }
 
         .nav-link {
-            position: relative;
-            transition: all 0.3s ease;
+            /* Simplified - no position relative to prevent pseudo-element issues */
+            transition: color 0.2s ease;
         }
 
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 50%;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, #8b5cf6, #06b6d4);
-            transition: all 0.3s ease;
-            transform: translateX(-50%);
-        }
-
-        .nav-link:hover::after {
-            width: 100%;
-        }
+        /* Underline animation removed to fix flickering bug */
+        /* Using simple color change instead */
 
         .nav-link:hover {
             color: #8b5cf6;
-            transform: translateY(-1px);
         }
 
         .nav-btn {
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .nav-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            transition: left 0.5s ease;
-        }
-
-        .nav-btn:hover::before {
-            left: 100%;
+            /* Simplified - removed pseudo-element shimmer effect to prevent issues */
+            transition: box-shadow 0.3s ease, opacity 0.3s ease;
+            display: inline-block;
         }
 
         .nav-btn:hover {
-            transform: translateY(-2px) scale(1.05);
-            box-shadow: 0 15px 30px rgba(139, 92, 246, 0.4);
+            box-shadow: 0 8px 16px rgba(139, 92, 246, 0.4);
+            opacity: 0.9;
         }
 
         /* Mobile Menu Enhancements */
@@ -172,7 +143,7 @@
         }
 
         .mobile-menu-button:hover {
-            transform: scale(1.1);
+            /* transform removed to prevent button jumping */
             background: rgba(139, 92, 246, 0.1);
         }
 
@@ -365,25 +336,25 @@
                 <div class="flex justify-between h-20">
                     <div class="flex items-center">
                         <a href="{{ route('home') }}" class="nav-logo flex items-center group">
-                            <img src="{{ asset('images/logo/logo.png') }}" alt="Company Logo" class="h-20 w-auto group-hover:scale-105 transition-transform duration-300">
+                            <img src="{{ asset('images/logo/logo.png') }}" alt="Company Logo" class="h-20 w-auto transition-opacity duration-300 group-hover:opacity-90">
                         </a>
                     </div>
                     
                     <!-- Desktop Menu -->
-                    <div class="hidden lg:flex items-center space-x-1">
-                        <a href="{{ route('home') }}" class="nav-link nav-item text-gray-700 hover:text-purple-600 px-4 py-2 text-sm font-medium rounded-lg hover:bg-purple-50 transition duration-300 {{ request()->routeIs('home') ? 'text-purple-600 bg-purple-50' : '' }}">Home</a>
-                        <a href="{{ route('history') }}" class="nav-link nav-item text-gray-700 hover:text-purple-600 px-4 py-2 text-sm font-medium rounded-lg hover:bg-purple-50 transition duration-300 {{ request()->routeIs('history') ? 'text-purple-600 bg-purple-50' : '' }}">History</a>
-                        <a href="{{ route('portfolio') }}" class="nav-link nav-item text-gray-700 hover:text-purple-600 px-4 py-2 text-sm font-medium rounded-lg hover:bg-purple-50 transition duration-300 {{ request()->routeIs('portfolio') ? 'text-purple-600 bg-purple-50' : '' }}">Portfolio</a>
-                        <a href="{{ route('location') }}" class="nav-link nav-item text-gray-700 hover:text-purple-600 px-4 py-2 text-sm font-medium rounded-lg hover:bg-purple-50 transition duration-300 {{ request()->routeIs('location') ? 'text-purple-600 bg-purple-50' : '' }}">Location</a>
-                        <a href="{{ route('contact') }}" class="nav-link nav-item text-gray-700 hover:text-purple-600 px-4 py-2 text-sm font-medium rounded-lg hover:bg-purple-50 transition duration-300 {{ request()->routeIs('contact') ? 'text-purple-600 bg-purple-50' : '' }}">Contact</a>
+                    <div class="hidden lg:flex items-center gap-3">
+                        <a href="{{ route('home') }}" class="nav-link nav-item text-gray-700 hover:text-purple-600 px-4 py-2 text-sm font-medium rounded-lg hover:bg-purple-50 transition-colors duration-200 {{ request()->routeIs('home') ? 'text-purple-600 bg-purple-50' : '' }}">Home</a>
+                        <a href="{{ route('history') }}" class="nav-link nav-item text-gray-700 hover:text-purple-600 px-4 py-2 text-sm font-medium rounded-lg hover:bg-purple-50 transition-colors duration-200 {{ request()->routeIs('history') ? 'text-purple-600 bg-purple-50' : '' }}">History</a>
+                        <a href="{{ route('portfolio') }}" class="nav-link nav-item text-gray-700 hover:text-purple-600 px-4 py-2 text-sm font-medium rounded-lg hover:bg-purple-50 transition-colors duration-200 {{ request()->routeIs('portfolio') ? 'text-purple-600 bg-purple-50' : '' }}">Portfolio</a>
+                        <a href="{{ route('location') }}" class="nav-link nav-item text-gray-700 hover:text-purple-600 px-4 py-2 text-sm font-medium rounded-lg hover:bg-purple-50 transition-colors duration-200 {{ request()->routeIs('location') ? 'text-purple-600 bg-purple-50' : '' }}">Location</a>
+                        <a href="{{ route('contact') }}" class="nav-link nav-item text-gray-700 hover:text-purple-600 px-4 py-2 mr-2 text-sm font-medium rounded-lg hover:bg-purple-50 transition-colors duration-200 {{ request()->routeIs('contact') ? 'text-purple-600 bg-purple-50' : '' }}">Contact</a>
                         
                         @auth
-                            <div class="ml-4 pl-4 border-l border-gray-200">
-                                <a href="{{ route('dashboard') }}" class="nav-btn gradient-bg text-white px-6 py-2.5 rounded-xl hover:shadow-lg hover:scale-105 transition-all duration-300 font-medium">Dashboard</a>
+                            <div class="ml-8 pl-8 border-l-2 border-gray-300">
+                                <a href="{{ route('dashboard') }}" class="nav-btn gradient-bg text-white px-6 py-2.5 rounded-xl font-medium block">Dashboard</a>
                             </div>
                         @else
-                            <div class="ml-4 pl-4 border-l border-gray-200">
-                                <a href="{{ route('login') }}" class="nav-btn gradient-bg text-white px-6 py-2.5 rounded-xl hover:shadow-lg hover:scale-105 transition-all duration-300 font-medium">Login</a>
+                            <div class="ml-8 pl-8 border-l-2 border-gray-300">
+                                <a href="{{ route('login') }}" class="nav-btn gradient-bg text-white px-6 py-2.5 rounded-xl font-medium block">Login</a>
                             </div>
                         @endauth
                     </div>
@@ -689,16 +660,8 @@
                 footerObserver.observe(footer);
             }
 
-            // Enhanced Navigation Link Hover Effects
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.addEventListener('mouseenter', function() {
-                    this.style.transform = 'translateY(-2px)';
-                });
-                
-                link.addEventListener('mouseleave', function() {
-                    this.style.transform = 'translateY(0)';
-                });
-            });
+            // Navigation links now use pure CSS hover effects
+            // Removed JavaScript hover to prevent flickering issues
 
             // Enhanced Button Effects
             document.querySelectorAll('.nav-btn').forEach(btn => {

@@ -77,7 +77,6 @@
                             <p class="text-gray-600 leading-relaxed mb-4 text-sm lg:text-base">
                                 Mimpi yang dimulai dari garasi. Dimulai dengan membuka kantor di garasi milik teman.
                             </p>
-                            </div>
                         </div>
                     </div>
                     
@@ -176,10 +175,6 @@
                             </p>
                         </div>
                     </div>
-                </div>
-                    
-                    <!-- Empty Space Right -->
-                    <div class="hidden lg:block w-5/12"></div>
                 </div>
             </div>
         </div>
